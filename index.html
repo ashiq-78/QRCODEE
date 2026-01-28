@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>QR Info</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <h2 id="name"></h2>
+
+  <p><b>ID:</b> <span id="id"></span></p>
+  <p><b>Phone:</b> <span id="phone"></span></p>
+  <p><b>Address:</b> <span id="address"></span></p>
+  <p><b>Route:</b> <span id="route"></span></p>
+
+  <img id="image" width="160" style="margin-top:10px;" />
+
+  <script>
+    // Get ID from URL parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id');
+
+    // Fetch data from Google Apps Script Web App
+    fetch("https://script.google.com/macros/s/AKfycbzPR02LkYhfJ7FZaumPPsUeM45DmICMs1bm_EqRPtPOanIqWds8fx4S757ndAc_Tvxg_A/exec?id=" + id)
+      .then(res => res.json())
+      .then(data => {
+        if(data.error){
+          document.body.innerHTML = "Data not found ❌";
+          return;
+        }
+        document.getElementById("name").innerText = data.name;
+        document.getElementById("id").innerText = data.id;
+        document.getElementById("phone").innerText = data.phone;
+        document.getElementById("address").innerText = data.address;
+        document.getElementById("route").innerText = data.route;
+        document.getElementById("image").src = data.image;
+      })
+      .catch(err => {
+        document.body.innerHTML = "Data load হয়নি ❌";
+      });
+  </script>
+
+</body>
+</html>
